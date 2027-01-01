@@ -1,5 +1,36 @@
 # AI Lab 01 — Groq
 
+## Extraction de commandes
+
+La console `python main.py` reste disponible. Pour extraire un email UTF-8
+avec Groq, depuis le dossier du projet :
+
+    python extract_order.py datasets/dev_orders.txt
+
+Après confirmation, l’email est envoyé à Groq. La sortie standard contient
+le JSON, par exemple `{"lignes":[{"produit":"claviers","qte":3}]}`.
+Une quantité inconnue ou ambiguë vaut `null`. Les métriques sont affichées
+sur la sortie d’erreur. Vérifiez le résultat avant tout usage métier.
+Le schéma strict garantit la forme, pas l’exactitude des données extraites.
+Le modèle configuré doit prendre en charge le mode strict de Groq.
+
+Pour comparer avec la baseline locale, sans appel API :
+
+    python extract_order.py --baseline datasets/dev_orders.txt
+
+La regex suppose un produit par ligne, avec une quantité numérique éventuelle
+en préfixe. Elle ne comprend pas les phrases libres ni les salutations.
+Utilisez un fichier contenant uniquement les lignes de produits pour cette comparaison.
+
+Tests hors ligne avec `python -m unittest discover -s tests`.
+Les tests simulent Groq et ne nécessitent aucune clé.
+
+La configuration est dans `ai_lab/config.py`, le client partagé dans
+`ai_lab/llm_client.py`. Le contrat, le prompt et la baseline se trouvent
+respectivement dans `ai_lab/extraction/schema.py`, `service.py` et `baseline.py`.
+Les exemples de développement sont dans `datasets/` et les cas de test
+indépendants dans `tests/`.
+
 Console Python 3.14 utilisant le SDK officiel Groq et Chat Completions.
 
 ## Installation dans PowerShell
