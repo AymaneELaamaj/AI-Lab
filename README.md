@@ -1,56 +1,57 @@
-# AI Lab 01
+# AI Lab 01 — Groq
 
-Console Python 3.14 utilisant le SDK officiel OpenAI et l’API Responses.
+Console Python 3.14 utilisant le SDK officiel Groq et Chat Completions.
 
-## Installation (PowerShell)
+## Installation dans PowerShell
 
-Installez CPython 3.14, puis dans ce dossier :
+Dans le dossier du projet, avec Python 3.14 installé :
 
     py -3.14 -m venv .venv
     .\.venv\Scripts\python.exe -m pip install -r requirements.txt
-    .\.venv\Scripts\python.exe -c "import sys, openai; print(sys.version, openai.__version__)"
+    .\.venv\Scripts\python.exe -c "import sys, groq; print(sys.version, groq.__version__)"
 
-Le SDK officiel prend en charge Python 3.14 selon sa politique de versions :
-https://github.com/openai/openai-python/blob/main/PYTHON_VERSION_POLICY.md
-La commande ci-dessus vérifie les versions effectivement installées.
+## Configuration
 
-## Lancement
+Créez une clé sur https://console.groq.com/keys . Vérifiez que votre compte
+est sur le plan Free dans les paramètres de facturation. Ne passez pas au
+plan Developer si vous souhaitez rester sur l’offre gratuite.
 
-Copiez le modèle de configuration puis renseignez votre clé dans le fichier
-`.env` créé à côté de `main.py`.
+Si vous n’avez pas encore de fichier .env :
 
     Copy-Item .env.example .env
 
-Le fichier doit contenir une ligne `OPENAI_API_KEY=` suivie de votre clé.
-Le programme le charge avec python-dotenv. Une variable déjà définie dans
-l’environnement reste prioritaire.
+Renseignez GROQ_API_KEY dans .env. GROQ_MODEL permet de choisir un modèle
+disponible sur votre plan. La valeur par défaut est openai/gpt-oss-20b.
+Les variables du processus sont prioritaires. Ne partagez jamais votre clé.
+Git ignore .env, mais conserve le modèle vide .env.example.
+
+## Lancement
 
     .\.venv\Scripts\python.exe main.py
 
-Ne partagez pas la clé et ne la commitez pas. `.env` est ignoré par Git.
-Seul `.env.example`, sans clé, est versionné. Vous pouvez aussi définir
-OPENAI_API_KEY dans la session PowerShell.
+Saisissez une question, puis confirmez avec oui pour l’envoyer à Groq.
+Le programme affiche la réponse, le modèle, la latence et les tokens disponibles.
+Il limite chaque question à 2000 octets UTF-8 et la sortie à 512 tokens.
+Une exécution envoie au maximum une requête, sans relance automatique.
 
-## Coût et consentement
+## Offre gratuite et limites
 
-Avant chaque appel, le programme affiche une estimation prudente et demande
-la saisie de « oui ». Sans cette confirmation, aucun appel n’est envoyé.
-Le tarif standard de référence de gpt-4o-mini est de 0,15 USD par million
-de tokens d’entrée et 0,60 USD par million de tokens de sortie.
-Vérifiez les tarifs actuels avant d’autoriser un appel :
-https://developers.openai.com/api/docs/models/gpt-4o-mini
-L’estimation utilise les octets UTF-8 de la question avec une marge de 64
-et le plafond de 500 tokens de sortie. Elle reste indicative, sans taxes.
-Les tarifs sont codés dans main.py et doivent être actualisés si nécessaire.
+Les limites sont appliquées par Groq au niveau de l’organisation. La documentation
+indique pour openai/gpt-oss-20b sur Free 10 requêtes/minute, 100/jour,
+8 000 tokens/minute et 200 000/jour. Vérifiez les limites de votre compte :
+https://console.groq.com/docs/rate-limits
+https://console.groq.com/settings/limits
+
+Le programme ne change pas votre abonnement et ne peut pas vérifier votre
+plan. Restez sur Free pour éviter la facturation. En cas de 429, attendez
+le renouvellement du quota ou le délai indiqué par Groq. Vérifiez aussi
+la clé, le modèle et votre connexion en cas d’autres erreurs.
 
 ## Flux
 
-1. Lecture de OPENAI_API_KEY et de la question, validation des entrées.
-2. Calcul local du coût estimé et demande d’autorisation.
-3. Envoi de la question au modèle via client.responses.create.
-4. Mesure du temps écoulé avec une horloge monotone.
-5. Affichage du texte, du modèle retourné et des tokens si disponibles.
-6. En cas de panne réseau, délai ou erreur HTTP, affichage d’un message et
-   sortie avec un code non nul. Les relances automatiques sont désactivées.
+1. Chargement de .env et validation de la question.
+2. Confirmation puis envoi via le SDK Groq.
+3. Mesure du temps écoulé et lecture de la réponse et des tokens.
+4. Affichage des erreurs réseau, HTTP ou de quota si nécessaire.
 
-Aucun appel réel n’est nécessaire pour installer ou examiner le projet.
+Documentation du SDK https://console.groq.com/docs/libraries
