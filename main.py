@@ -1,14 +1,17 @@
 import os
 import sys
 import time
+from pathlib import Path
 
+from dotenv import load_dotenv
 from openai import OpenAI, APIConnectionError, APIStatusError, APITimeoutError
 
 
 def main() -> int:
+    load_dotenv(Path(__file__).with_name(".env"), override=False)
     key = os.environ.get("OPENAI_API_KEY", "").strip()
     if not key:
-        print("Définissez OPENAI_API_KEY avant de lancer le programme.", file=sys.stderr)
+        print("Définissez OPENAI_API_KEY dans .env ou dans l’environnement.", file=sys.stderr)
         return 1
     try:
         question = input("Votre question : ").strip()

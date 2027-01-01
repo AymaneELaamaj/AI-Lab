@@ -16,11 +16,20 @@ La commande ci-dessus vérifie les versions effectivement installées.
 
 ## Lancement
 
-    $env:OPENAI_API_KEY = "votre-cle"
+Copiez le modèle de configuration puis renseignez votre clé dans le fichier
+`.env` créé à côté de `main.py`.
+
+    Copy-Item .env.example .env
+
+Le fichier doit contenir une ligne `OPENAI_API_KEY=` suivie de votre clé.
+Le programme le charge avec python-dotenv. Une variable déjà définie dans
+l’environnement reste prioritaire.
+
     .\.venv\Scripts\python.exe main.py
 
-Ne partagez pas la clé et ne la commitez pas. Elle est lue dans l’environnement
-du processus. Pour la retirer de la session, utilisez Remove-Item Env:OPENAI_API_KEY.
+Ne partagez pas la clé et ne la commitez pas. `.env` est ignoré par Git.
+Seul `.env.example`, sans clé, est versionné. Vous pouvez aussi définir
+OPENAI_API_KEY dans la session PowerShell.
 
 ## Coût et consentement
 

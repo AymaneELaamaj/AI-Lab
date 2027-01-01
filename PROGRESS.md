@@ -1,5 +1,13 @@
 # Progression — AI Lab 01
 
+## Mise à jour .env
+- Ajout de python-dotenv et du chargement de .env à côté de main.py.
+- Les variables d’environnement existantes restent prioritaires.
+- Ajout de .env.example sans clé et exception Git pour cet exemple.
+- README mis à jour.
+- Vérification Git de l’exclusion de .env et de l’inclusion possible de .env.example réussie.
+- Exécution Python non vérifiée, interpréteur précédemment inaccessible.
+
 ## Tâches réalisées
 - Création de la console OpenAI et du README.
 - Lecture de la clé depuis OPENAI_API_KEY.
