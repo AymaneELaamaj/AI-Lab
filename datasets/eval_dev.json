@@ -1,0 +1,66 @@
+[
+  {
+    "id": "dev01",
+    "email": "2 écrans",
+    "expected": {
+      "lignes": [
+        {
+          "produit": "écrans",
+          "qte": 2
+        }
+      ]
+    }
+  },
+  {
+    "id": "dev02",
+    "email": "4 câbles HDMI\n1 adaptateur USB",
+    "expected": {
+      "lignes": [
+        {
+          "produit": "câbles HDMI",
+          "qte": 4
+        },
+        {
+          "produit": "adaptateur USB",
+          "qte": 1
+        }
+      ]
+    }
+  },
+  {
+    "id": "dev03",
+    "email": "souris sans fil",
+    "expected": {
+      "lignes": [
+        {
+          "produit": "souris sans fil",
+          "qte": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "dev04",
+    "email": "3 ou 5 casques",
+    "expected": {
+      "lignes": [
+        {
+          "produit": "casques",
+          "qte": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "dev05",
+    "email": "6 tapis de souris",
+    "expected": {
+      "lignes": [
+        {
+          "produit": "tapis de souris",
+          "qte": 6
+        }
+      ]
+    }
+  }
+]

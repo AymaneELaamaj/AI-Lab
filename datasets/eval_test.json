@@ -1,0 +1,138 @@
+[
+  {
+    "id": "test01",
+    "email": "7 webcams",
+    "expected": {
+      "lignes": [
+        {
+          "produit": "webcams",
+          "qte": 7
+        }
+      ]
+    }
+  },
+  {
+    "id": "test02",
+    "email": "2 micros\n4 enceintes",
+    "expected": {
+      "lignes": [
+        {
+          "produit": "micros",
+          "qte": 2
+        },
+        {
+          "produit": "enceintes",
+          "qte": 4
+        }
+      ]
+    }
+  },
+  {
+    "id": "test03",
+    "email": "stations d’accueil",
+    "expected": {
+      "lignes": [
+        {
+          "produit": "stations d’accueil",
+          "qte": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "test04",
+    "email": "1 à 3 imprimantes",
+    "expected": {
+      "lignes": [
+        {
+          "produit": "imprimantes",
+          "qte": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "test05",
+    "email": "9 piles AA",
+    "expected": {
+      "lignes": [
+        {
+          "produit": "piles AA",
+          "qte": 9
+        }
+      ]
+    }
+  },
+  {
+    "id": "test06",
+    "email": "5 disques SSD\n8 clés USB\n2 hubs",
+    "expected": {
+      "lignes": [
+        {
+          "produit": "disques SSD",
+          "qte": 5
+        },
+        {
+          "produit": "clés USB",
+          "qte": 8
+        },
+        {
+          "produit": "hubs",
+          "qte": 2
+        }
+      ]
+    }
+  },
+  {
+    "id": "test07",
+    "email": "support écran",
+    "expected": {
+      "lignes": [
+        {
+          "produit": "support écran",
+          "qte": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "test08",
+    "email": "10 ou 12 multiprises",
+    "expected": {
+      "lignes": [
+        {
+          "produit": "multiprises",
+          "qte": null
+        }
+      ]
+    }
+  },
+  {
+    "id": "test09",
+    "email": "11 tablettes",
+    "expected": {
+      "lignes": [
+        {
+          "produit": "tablettes",
+          "qte": 11
+        }
+      ]
+    }
+  },
+  {
+    "id": "test10",
+    "email": "Bonjour, merci de réserver trois routeurs et un modem.",
+    "expected": {
+      "lignes": [
+        {
+          "produit": "routeurs",
+          "qte": 3
+        },
+        {
+          "produit": "modem",
+          "qte": 1
+        }
+      ]
+    }
+  }
+]

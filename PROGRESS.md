@@ -1,5 +1,15 @@
 # Progression — AI Lab 01
 
+## Évaluation
+
+- Création de 5 cas de développement et 10 cas de test distincts avec annotations.
+- Ajout des métriques Precision, Recall et Exact Match sur les paires produit–quantité.
+- Ajout du rapport par email avec différences, latence et tokens.
+- Évaluation locale par défaut. Envoi Groq conditionné à l’empreinte du dataset
+  validé et à une confirmation explicite.
+- Tests unitaires des métriques et de la séparation des datasets ajoutés.
+- Aucun appel réel effectué. Exécution des tests à vérifier avec Python.
+
 ## Extraction des commandes
 
 - Configuration et client Groq centralisés dans `ai_lab/`.
