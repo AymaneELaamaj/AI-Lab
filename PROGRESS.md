@@ -1,5 +1,14 @@
 # Progression — AI Lab 01
 
+## Révision du dataset de test
+
+- Remplacement des 10 emails de test par des formulations naturelles variées.
+- Couverture des quantités en lettres, multiples produits, quantités absentes
+  ou ambiguës et messages sans commande.
+- Annotations relues pour chaque email. Structure JSON, nombre de cas et
+  absence de doublons avec le dataset de développement vérifiés localement.
+- Aucun appel LLM effectué. Les 5 cas de développement restent inchangés.
+
 ## Évaluation
 
 - Création de 5 cas de développement et 10 cas de test distincts avec annotations.

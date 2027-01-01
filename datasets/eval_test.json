@@ -1,39 +1,39 @@
 [
   {
     "id": "test01",
-    "email": "7 webcams",
+    "email": "Bonjour, pourriez-vous m’expédier quatre casques audio ? Merci beaucoup.",
     "expected": {
       "lignes": [
         {
-          "produit": "webcams",
-          "qte": 7
-        }
-      ]
-    }
-  },
-  {
-    "id": "test02",
-    "email": "2 micros\n4 enceintes",
-    "expected": {
-      "lignes": [
-        {
-          "produit": "micros",
-          "qte": 2
-        },
-        {
-          "produit": "enceintes",
+          "produit": "casques audio",
           "qte": 4
         }
       ]
     }
   },
   {
-    "id": "test03",
-    "email": "stations d’accueil",
+    "id": "test02",
+    "email": "Salut, il nous faudrait deux souris ergonomiques et cinq tapis de bureau pour vendredi.",
     "expected": {
       "lignes": [
         {
-          "produit": "stations d’accueil",
+          "produit": "souris ergonomiques",
+          "qte": 2
+        },
+        {
+          "produit": "tapis de bureau",
+          "qte": 5
+        }
+      ]
+    }
+  },
+  {
+    "id": "test03",
+    "email": "Bonjour Madame, je souhaite commander des batteries externes. Je vous préciserai le nombre demain.",
+    "expected": {
+      "lignes": [
+        {
+          "produit": "batteries externes",
           "qte": null
         }
       ]
@@ -41,11 +41,11 @@
   },
   {
     "id": "test04",
-    "email": "1 à 3 imprimantes",
+    "email": "Bonsoir, ajoutez trois ou quatre supports de tablette à notre commande, je confirmerai la quantité.",
     "expected": {
       "lignes": [
         {
-          "produit": "imprimantes",
+          "produit": "supports de tablette",
           "qte": null
         }
       ]
@@ -53,84 +53,74 @@
   },
   {
     "id": "test05",
-    "email": "9 piles AA",
+    "email": "Bonjour, je vous commande 12 fiches RJ45 et une boîte de connecteurs. Cordialement.",
     "expected": {
       "lignes": [
         {
-          "produit": "piles AA",
-          "qte": 9
+          "produit": "fiches RJ45",
+          "qte": 12
+        },
+        {
+          "produit": "boîte de connecteurs",
+          "qte": 1
         }
       ]
     }
   },
   {
     "id": "test06",
-    "email": "5 disques SSD\n8 clés USB\n2 hubs",
+    "email": "Bonjour, avez-vous reçu mon paiement de la semaine dernière ? Je souhaite simplement connaître son statut.",
+    "expected": {
+      "lignes": []
+    }
+  },
+  {
+    "id": "test07",
+    "email": "Salut, merci pour votre devis. Nous ne passerons pas de commande pour le moment.",
+    "expected": {
+      "lignes": []
+    }
+  },
+  {
+    "id": "test08",
+    "email": "Bonjour équipe ventes, merci de prévoir une lampe de bureau, six rallonges et deux blocs secteur.",
     "expected": {
       "lignes": [
         {
-          "produit": "disques SSD",
-          "qte": 5
+          "produit": "lampe de bureau",
+          "qte": 1
         },
         {
-          "produit": "clés USB",
-          "qte": 8
+          "produit": "rallonges",
+          "qte": 6
         },
         {
-          "produit": "hubs",
+          "produit": "blocs secteur",
           "qte": 2
         }
       ]
     }
   },
   {
-    "id": "test07",
-    "email": "support écran",
-    "expected": {
-      "lignes": [
-        {
-          "produit": "support écran",
-          "qte": null
-        }
-      ]
-    }
-  },
-  {
-    "id": "test08",
-    "email": "10 ou 12 multiprises",
-    "expected": {
-      "lignes": [
-        {
-          "produit": "multiprises",
-          "qte": null
-        }
-      ]
-    }
-  },
-  {
     "id": "test09",
-    "email": "11 tablettes",
+    "email": "Bonsoir, je prends des chargeurs USB-C, peut-être dix ou quinze. Je reviendrai vers vous pour le nombre exact.",
     "expected": {
       "lignes": [
         {
-          "produit": "tablettes",
-          "qte": 11
+          "produit": "chargeurs USB-C",
+          "qte": null
         }
       ]
     }
   },
   {
     "id": "test10",
-    "email": "Bonjour, merci de réserver trois routeurs et un modem.",
+    "email": "Bonjour, pour la prochaine livraison je voudrais sept boîtiers réseau. Merci et bonne journée.",
     "expected": {
       "lignes": [
         {
-          "produit": "routeurs",
-          "qte": 3
-        },
-        {
-          "produit": "modem",
-          "qte": 1
+          "produit": "boîtiers réseau",
+          "qte": 7
         }
       ]
     }
